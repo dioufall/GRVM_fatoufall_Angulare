@@ -1,0 +1,75 @@
+<div class="flex gap-4 h-[500px]">
+
+  <!-- Liste des conversations -->
+  <div class="w-1/3 border rounded p-2 flex flex-col">
+    <h3 class="font-semibold mb-2">Conversations</h3>
+
+    <ng-container *ngIf="conversations.length > 0; else noConversation">
+      <ul class="flex-1 overflow-y-auto">
+        <li *ngFor="let conv of conversations"
+            (click)="selectConversation(conv.id)"
+            [class.font-bold]="currentConversation?.id === conv.id"
+            class="p-2 cursor-pointer hover:bg-gray-200 rounded mb-1">
+          Conversation #{{ conv.id }}
+        </li>
+      </ul>
+    </ng-container>
+
+    <ng-template #noConversation>
+      <p class="text-red-500 text-center">Vous n'avez pas encore de conversation.</p>
+    </ng-template>
+
+    <button (click)="createConversation()"
+            class="mt-2 px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600">
+      Nouvelle Conversation
+    </button>
+  </div>
+
+  <!-- Zone des messages -->
+  <div class="w-2/3 flex flex-col border rounded p-2 bg-gray-50">
+
+    <div #chatBox id="chat-box" class="flex-1 overflow-y-auto space-y-4 p-2">
+      <ng-container *ngIf="currentConversation; else selectMessage">
+        <div *ngFor="let msg of currentConversation.messages || []"
+             [class.justify-start]="msg.sender === 'ia'"
+             [class.justify-end]="msg.sender === 'patient'"
+             class="flex mb-2">
+          <div [ngClass]="{
+                'bg-blue-100 text-blue-800': msg.sender==='ia',
+                'bg-green-100 text-green-800': msg.sender==='patient'
+              }"
+               class="px-4 py-2 rounded-2xl shadow max-w-[75%]">
+            <div class="text-sm font-semibold mb-1">
+              {{ msg.sender === 'ia' ? 'Support' : 'Vous' }}
+            </div>
+            <div class="text-base leading-relaxed break-words">{{ msg.content }}</div>
+            <div class="text-gray-400 text-xs mt-1 text-right">
+              {{ msg.created_at | date:'shortTime' }}
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
+      <ng-template #selectMessage>
+        <p class="text-red-500 text-center">Veuillez sélectionner une conversation.</p>
+      </ng-template>
+    </div>
+
+    <!-- Input message -->
+    <div class="mt-2 flex gap-2">
+      <input [(ngModel)]="newMessage"
+             placeholder="Votre message..."
+             class="flex-1 border rounded px-3 py-2" />
+      <button (click)="sendMessage()"
+              [disabled]="loading"
+              class="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600">
+        Envoyer
+      </button>
+    </div>
+
+    <!-- Messages d'erreur / succès -->
+    <div class="mt-2 text-red-500" *ngIf="errorMessage">{{ errorMessage }}</div>
+    <div class="mt-2 text-green-600" *ngIf="successMessage">{{ successMessage }}</div>
+
+  </div>
+</div>

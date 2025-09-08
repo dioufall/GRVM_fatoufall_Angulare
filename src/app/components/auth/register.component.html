@@ -1,0 +1,29 @@
+<h2>Inscription Patient</h2>
+<form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+  <div>
+    <label>Nom :</label>
+    <input formControlName="name" type="text" placeholder="Votre nom" required>
+  </div>
+
+  <div>
+    <label>Email :</label>
+    <input formControlName="email" type="email" placeholder="Votre email" required>
+  </div>
+
+  <div>
+    <label>Mot de passe :</label>
+    <input formControlName="password" type="password" placeholder="Mot de passe" required>
+  </div>
+
+  <div>
+    <label>Confirmer mot de passe :</label>
+    <input formControlName="password_confirmation" type="password" placeholder="Confirmer mot de passe" required>
+  </div>
+
+  <button type="submit">S’inscrire</button>
+</form>
+
+<p>
+  Déjà inscrit ? 
+  <a routerLink="/login">Se connecter</a>
+</p>

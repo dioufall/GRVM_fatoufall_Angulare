@@ -1,0 +1,42 @@
+<div class="container mt-4">
+  <h2>Bienvenue Dr {{ doctor?.name || '' }}</h2>
+  <p>Gérez vos rendez-vous et vos patients depuis ici.</p>
+
+  <!-- Bouton de déconnexion -->
+  <button class="btn btn-danger mt-3 mb-3" (click)="logout()">
+    🔒 Déconnexion
+  </button>
+
+  <!-- Message d'information -->
+  <div class="mt-3 text-danger" *ngIf="message">{{ message }}</div>
+
+  <!-- Exemple affichage rendez-vous -->
+  <div *ngIf="appointments.length > 0">
+    <h4>Rendez-vous</h4>
+    <ul>
+      <li *ngFor="let appt of appointments">
+        {{ appt.date }} - {{ appt.patient_name }}
+      </li>
+    </ul>
+  </div>
+
+  <!-- Exemple affichage patients -->
+  <div *ngIf="patients.length > 0">
+    <h4>Patients</h4>
+    <ul>
+      <li *ngFor="let patient of patients">
+        {{ patient.name }}
+      </li>
+    </ul>
+  </div>
+
+  <!-- Exemple affichage messages -->
+  <div *ngIf="messages.length > 0">
+    <h4>Messages</h4>
+    <ul>
+      <li *ngFor="let msg of messages">
+        {{ msg.content }}
+      </li>
+    </ul>
+  </div>
+</div>

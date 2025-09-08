@@ -1,0 +1,65 @@
+<div class="container mt-4">
+  <h2>Prendre un rendez-vous</h2>
+
+  <!-- Sélection spécialité -->
+  <div class="mb-3">
+    <label class="form-label">Spécialité</label>
+    <select class="form-select" [(ngModel)]="selectedSpecialiteId" (change)="filtrerMedecins()">
+      <option value="">-- Sélectionner --</option>
+      <option *ngFor="let s of specialites" [value]="s.id">{{ s.nom }}</option>
+    </select>
+  </div>
+
+  <!-- Sélection médecin -->
+  <div class="mb-3">
+    <label class="form-label">Médecin</label>
+    <select class="form-select" [(ngModel)]="selectedMedecinId">
+      <option value="">-- Sélectionner --</option>
+      <option *ngFor="let m of medecins" [value]="m.id">{{ m.name }} <span *ngIf="m.lieu">({{ m.lieu }})</span></option>
+    </select>
+  </div>
+
+  <!-- Infos personnelles -->
+  <div class="row">
+    <div class="col-md-6 mb-3"><label>Nom</label><input class="form-control" [(ngModel)]="nom"></div>
+    <div class="col-md-6 mb-3"><label>Prénom</label><input class="form-control" [(ngModel)]="prenom"></div>
+  </div>
+  <div class="mb-3">
+    <label>Sexe</label><br>
+    <input type="radio" name="sexe" value="F" [(ngModel)]="sexe"> F
+    <input type="radio" name="sexe" value="M" [(ngModel)]="sexe"> M
+  </div>
+  <div class="row">
+    <div class="col-md-6 mb-3"><label>Âge</label><input type="number" class="form-control" [(ngModel)]="age"></div>
+    <div class="col-md-6 mb-3"><label>Poids (kg)</label><input type="number" class="form-control" [(ngModel)]="poids" step="0.1"></div>
+  </div>
+
+  <div class="mb-3"><label>Email</label><input type="email" class="form-control" [(ngModel)]="email"></div>
+  <div class="mb-3"><label>Téléphone</label><input type="tel" class="form-control" [(ngModel)]="telephone"></div>
+
+  <!-- Date / Heure -->
+  <input type="datetime-local" class="form-control mb-3" [(ngModel)]="date_heure">
+
+  <!-- Mode paiement -->
+  <div class="mb-3">
+    <label class="form-label">Mode de paiement</label>
+    <select class="form-select" [(ngModel)]="selectedModePaiement" (change)="onChangeModePaiement()">
+      <option value="">-- Choisir --</option>
+      <option value="au_cabinet">Au cabinet</option>
+      <option value="en_ligne">En ligne (Stripe)</option>
+    </select>
+  </div>
+
+  <!-- Carte Stripe -->
+  <div class="mb-3" *ngIf="selectedModePaiement==='en_ligne'">
+    <label class="form-label">Informations carte bancaire</label>
+    <div id="card-element"></div>
+    <button class="btn btn-success mt-2" (click)="payerEnLigne()" [disabled]="statutPaiement==='payé'">
+      {{ statutPaiement==='payé' ? 'Payé' : 'Payer ' + (montant/100) + ' €' }}
+    </button>
+  </div>
+
+  <button class="btn btn-primary mt-3" (click)="soumettre()" [disabled]="submitting">
+    {{ submitting ? 'Enregistrement...' : 'Confirmer le rendez-vous' }}
+  </button>
+</div>

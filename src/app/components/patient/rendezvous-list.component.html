@@ -1,0 +1,99 @@
+<div class="container mt-4">
+  <h2 class="mb-4">Liste des Rendez-vous</h2>
+
+  <div class="table-responsive">
+    <table class="table table-striped table-hover align-middle text-center">
+      <thead class="table-dark">
+        <tr>
+          <th>Numero</th>
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>Médecin</th>
+          <th>Spécialité</th>
+          <th>Date & Heure</th>
+          <th>Statut</th>
+          <th>Paiement</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let rdv of rendezvous">
+          <td>{{ getReference(rdv.id) }}</td>
+          <td>{{ rdv.nom }}</td>
+          <td>{{ rdv.prenom }}</td>
+          <td>{{ rdv.medecin?.name }}</td>
+          <td>{{ rdv.specialite?.nom }}</td>
+          <td>{{ rdv.date_heure | date:'dd/MM/yyyy HH:mm' }}</td>
+
+          <!-- Statut général -->
+          <td>
+            <span class="badge"
+                  [ngClass]="{
+                    'bg-warning text-dark': rdv.statut === 'en_attente',
+                    'bg-success': rdv.statut === 'valide',
+                    'bg-danger': rdv.statut === 'refuse'
+                  }">
+              {{ rdv.statut | titlecase }}
+            </span>
+          </td>
+
+          <!-- Statut paiement -->
+          <td>
+ <span *ngIf="rdv.mode_paiement === 'en_ligne'" class="badge bg-success">
+    {{ rdv.statut_paiement === 'payé' ? 'Payé' : 'En attente' }}
+  </span>
+
+  <span *ngIf="rdv.mode_paiement === 'au_cabinet'" class="badge bg-warning text-dark">
+    {{ rdv.statut_paiement === 'en_attente' ? 'En attente' : 'Payé' }}
+  </span>
+
+</td>
+
+
+          <!-- Actions -->
+           <!-- Actions -->
+         <td>
+  <button class="btn-info" (click)="voirDetails(rdv)">Détails</button>
+  <button class="btn-warning" (click)="modifierRdv(rdv)">✏️ Modifier</button>
+  <button class="btn-danger" (click)="supprimerRdv(rdv.id)">🗑 Supprimer</button>
+  <button class="btn-primary" (click)="telechargerPdf(rdv.id)">📄 Télécharger PDF</button>
+</td>
+
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Modal détails -->
+  <div class="modal fade" id="detailsModal" tabindex="-1" aria-hidden="true" *ngIf="rdvSelectionne">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Détails du Rendez-vous</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <h6>Informations personnelles</h6>
+          <p><strong>Nom :</strong> {{ rdvSelectionne.nom }}</p>
+          <p><strong>Prénom :</strong> {{ rdvSelectionne.prenom }}</p>
+          <p><strong>Âge :</strong> {{ rdvSelectionne.age }}</p>
+          <p><strong>Poids :</strong> {{ rdvSelectionne.poids }} kg</p>
+          <p><strong>Sexe :</strong> {{ rdvSelectionne.sexe }}</p>
+          <p><strong>Email :</strong> {{ rdvSelectionne.email }}</p>
+          <p><strong>Téléphone :</strong> {{ rdvSelectionne.telephone }}</p>
+
+          <h6>Histoire médicale</h6>
+          <p><strong>Suivi médical :</strong> {{ rdvSelectionne.suivi_medical }}</p>
+          <p><strong>Raison du suivi :</strong> {{ rdvSelectionne.raison_suivi }}</p>
+          <p><strong>Médicaments :</strong> {{ rdvSelectionne.medicaments }}</p>
+          <p><strong>Liste des médicaments :</strong> {{ rdvSelectionne.liste_medicaments }}</p>
+          <p><strong>Allergies :</strong> {{ rdvSelectionne.allergies_text }}</p>
+          <p><strong>Habitudes :</strong> Alcool - {{ rdvSelectionne.alcool_text }}, Fumeur - {{ rdvSelectionne.fumeur_text }}</p>
+        </div>
+       <div class="modal-footer">
+  <button class="btn-fermer" (click)="fermerModal()">Fermer</button>
+</div>
+
+      </div>
+    </div>
+  </div>
+</div>
